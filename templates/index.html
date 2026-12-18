@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart AI Learning Companion</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>Smart AI Learning Companion</h1>
+    <p>Your personal learning assistant</p>
+</header>
+
+<nav>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#tutor">AI Tutor</a>
+    <a href="#notes">Smart Notes</a>
+    <a href="#summarizer">PDF Summarizer</a>
+    <a href="#quiz">Quiz</a>
+</nav>
+
+<main>
+
+<section id="dashboard" class="card">
+    <h2>Welcome to Your Learning Dashboard</h2>
+    <p>Learn smarter, practise regularly and track your learning progress.</p>
+
+    <div class="stats">
+        <div class="stat">
+            <h3 id="studyCount">0</h3>
+            <p>Study Activities</p>
+        </div>
+        <div class="stat">
+            <h3>5</h3>
+            <p>Learning Tools</p>
+        </div>
+    </div>
+</section>
+
+<section id="tutor" class="card">
+    <h2>AI Tutor</h2>
+    <p>Ask a question about your studies.</p>
+
+    <input id="question" type="text" placeholder="Ask your question...">
+    <button onclick="askTutor()">Ask Tutor</button>
+
+    <div id="chatResult" class="result"></div>
+</section>
+
+<section id="notes" class="card">
+    <h2>Smart Notes</h2>
+    <p>Enter your study material to generate a short summary.</p>
+
+    <textarea id="notesText" placeholder="Paste your study notes here..."></textarea>
+    <button onclick="generateNotes()">Generate Notes</button>
+
+    <div id="notesResult" class="result"></div>
+</section>
+
+<section id="summarizer" class="card">
+    <h2>PDF / TXT Summarizer</h2>
+    <p>Upload a PDF or TXT document.</p>
+
+    <input type="file" id="documentFile" accept=".pdf,.txt">
+    <button onclick="uploadDocument()">Upload and Summarize</button>
+
+    <div id="uploadResult" class="result"></div>
+</section>
+
+<section id="quiz" class="card">
+    <h2>Quiz Generator</h2>
+    <p>Generate practice questions for your topic.</p>
+
+    <input id="quizTopic" type="text" placeholder="Enter a topic">
+    <button onclick="generateQuiz()">Generate Quiz</button>
+
+    <div id="quizResult" class="result"></div>
+</section>
+
+<section class="card">
+    <h2>Learning Progress</h2>
+    <p>Your completed learning activities:</p>
+    <div class="progress">
+        <div id="progressBar"></div>
+    </div>
+    <p id="progressText">0 activities completed</p>
+</section>
+
+</main>
+
+<footer>
+    <p>Smart AI Learning Companion | Student Project</p>
+</footer>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+
+</body>
+</html>
